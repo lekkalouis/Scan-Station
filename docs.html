@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan-Station Documentation</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --accent: #3a86ff;
+      --bg: #0d1117;
+      --fg: #e6edf3;
+      --card: #161b22;
+      --border: #30363d;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    header {
+      background: linear-gradient(120deg, var(--accent), #60c3ff);
+      color: #0d1117;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.4rem;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+
+    h3 {
+      margin-bottom: 0.35rem;
+      color: #c9d1d9;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      margin: 0.3rem 0 0.8rem;
+    }
+
+    code, pre {
+      font-family: "Fira Code", "SFMono-Regular", Menlo, Consolas, monospace;
+      background: #0b1620;
+      color: #a0d7ff;
+      border-radius: 6px;
+    }
+
+    code {
+      padding: 0.15rem 0.3rem;
+    }
+
+    pre {
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      margin-right: 0.35rem;
+      border-radius: 999px;
+      background: rgba(96, 195, 255, 0.1);
+      color: #9cd8ff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid rgba(96, 195, 255, 0.3);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    a {
+      color: #9cd8ff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Scan-Station</h1>
+    <p>An operator-friendly station for scanning and recording assets. This documentation covers setup, usage, and operational best practices.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Overview</h2>
+      <p>Scan-Station streamlines asset intake by pairing scanner hardware with a simple workstation experience. Operators can scan barcodes or QR codes, capture auxiliary details (location, condition, notes), and send the record to downstream systems.</p>
+      <div class="grid">
+        <div>
+          <h3>Core Capabilities</h3>
+          <ul>
+            <li>Accepts barcode and QR code input from USB or serial scanners.</li>
+            <li>Validates scans against configured formats before submission.</li>
+            <li>Displays immediate feedback for successful or rejected scans.</li>
+            <li>Exports batches as CSV/JSON for integration or backup.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Operator Benefits</h3>
+          <ul>
+            <li>Minimal click flow to keep pace with scanning volume.</li>
+            <li>Clear guidance and error messaging to reduce rescans.</li>
+            <li>Keyboard-first shortcuts for efficiency.</li>
+            <li>Offline-friendly batching to avoid data loss.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Environment & Requirements</h2>
+      <ul>
+        <li>Desktop OS with modern Chromium-based browser (Edge/Chrome) or Firefox.</li>
+        <li>USB or serial barcode/QR scanner configured to emit keystrokes and a terminator (e.g., <code>Enter</code>).</li>
+        <li>Stable local network connection for submitting scans to APIs or exporting files.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Setup</h2>
+      <ol>
+        <li>Clone or download the repository onto the workstation.</li>
+        <li>Open <code>index.html</code> locally in the browser, or serve the folder with a static file server for LAN access.</li>
+        <li>Connect the scanner and test by scanning a known-good code into any text field to confirm input.</li>
+        <li>Optional: configure the station to POST scans to your API by wiring the <code>submitScan</code> handler to your endpoint.</li>
+      </ol>
+      <p>If you deploy to a shared network location, ensure browser caching is enabled for snappy reloads, and provide per-operator logins where required by policy.</p>
+    </section>
+
+    <section>
+      <h2>Using the Station</h2>
+      <div class="grid">
+        <div>
+          <h3>Standard Flow</h3>
+          <ol>
+            <li>Focus the scan input field (shortcut: <span class="tag">Ctrl</span> + <span class="tag">L</span>).</li>
+            <li>Scan the asset code; the app validates format and displays confirmation.</li>
+            <li>Add optional metadata: location, condition, notes, and operator ID.</li>
+            <li>Submit the record to the connected API or add it to the local batch queue.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Batch Export</h3>
+          <ol>
+            <li>Open the Batch panel and review pending items.</li>
+            <li>Export the batch as CSV for spreadsheets or JSON for integrations.</li>
+            <li>Clear the batch after successful transfer to avoid duplicates.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Keyboard Shortcuts</h2>
+      <ul>
+        <li><span class="tag">Ctrl</span> + <span class="tag">L</span> – Focus scan input.</li>
+        <li><span class="tag">Ctrl</span> + <span class="tag">Enter</span> – Submit current scan.</li>
+        <li><span class="tag">Ctrl</span> + <span class="tag">B</span> – Toggle Batch view.</li>
+        <li><span class="tag">Ctrl</span> + <span class="tag">/</span> – Open Help overlay.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Validation & Error Handling</h2>
+      <ul>
+        <li><strong>Format checks:</strong> Rejects scans that fail length or prefix constraints; the screen highlights the issue.</li>
+        <li><strong>Duplicate prevention:</strong> Alerts on repeated scans within a session and offers to overwrite or keep both with notes.</li>
+        <li><strong>Connectivity fallback:</strong> If API submission fails, items are kept in a retry queue and can be exported manually.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Configuration Reference</h2>
+      <p>Adjust the following options in your client script when wiring the UI to your backend:</p>
+      <ul>
+        <li><code>apiBaseUrl</code>: Base URL for POST/PUT requests.</li>
+        <li><code>allowedPrefixes</code>: Array of valid asset prefixes for format validation.</li>
+        <li><code>requireOperatorId</code>: Enforces operator ID entry before submission.</li>
+        <li><code>retryBackoffMs</code>: Interval between automatic retry attempts.</li>
+      </ul>
+      <pre><code>const config = {
+  apiBaseUrl: "https://example.com/api",
+  allowedPrefixes: ["AST", "SN"],
+  requireOperatorId: true,
+  retryBackoffMs: 5000,
+};
+</code></pre>
+    </section>
+
+    <section>
+      <h2>Operational Best Practices</h2>
+      <ul>
+        <li>Test one known-good and one invalid code before each shift change.</li>
+        <li>Keep scanners configured with a unique prefix to distinguish asset domains.</li>
+        <li>Export batches at the end of every shift and verify counts with inventory.</li>
+        <li>Document exceptions (damaged codes, manual entries) in the notes field.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Troubleshooting</h2>
+      <ul>
+        <li><strong>No input after scan:</strong> Verify scanner is in keyboard wedge mode and terminator is set to <code>Enter</code>.</li>
+        <li><strong>Repeated rejections:</strong> Confirm the <code>allowedPrefixes</code> and length constraints match your barcode standard.</li>
+        <li><strong>API failures:</strong> Check network connectivity and authentication tokens; export the batch while investigating.</li>
+        <li><strong>Slow performance:</strong> Close unused browser tabs and ensure hardware acceleration is enabled.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Release Notes</h2>
+      <p>See the <a href="CHANGELOG.md">CHANGELOG</a> for the complete history of updates. Key milestones are summarized below:</p>
+      <ul>
+        <li><strong>0.1.0:</strong> Initial documentation release and changelog.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
